@@ -1,4 +1,4 @@
-A plugin contains a `plugin.json` file, a javascript executable file, and other files that plugin uses.
+A plugin contains a `plugin.json` file, a javascript executable file, and other files that plugin uses. It's a ZIP file with extensions changed to `.z3p`.
 
 # plugin.json
 `plugin.json` is a file that contain information about the plugin, command list, authors, etc...
