@@ -38,7 +38,43 @@ Per command, there is:
 - `hdesc`: Some information about what the command does
 - `fscope`: Function name in `plugin_scope` that contains code capable of processing input data
 - `compatibly`: Because this bot can be cross-platform (like Facebook, Discord, ...), this value defines the command can run on what. This value is treated as binary.
-Every bits on `compatibly` is assigned to a platform. For example: 00000010 convert to decimal is 2, we enter 2 into `compatibly`. Now if we run the bot, then only Discord can execute that command, but not everything else. If we enter 1 (00000001) into `compatibly`, then only Facebook can execute that command. Currently the structure of `compatibly` is `000000DF` where `0` is `Not assigned`, `D` is `Discord`, `F` is `Facebook`.
+Every bits on `compatibly` is assigned to a platform. For example: 00000010 convert to decimal is 2, we enter 2 into `compatibly`. Now if we run the bot, then only Discord can execute that command, but not everything else. If we enter 1 (00000001) into `compatibly`, then only Facebook can execute that command. Currently the structure of `compatibly` is `000000DF` where `0` is `Not assigned`, `D` is `Discord`, `F` is `Facebook`. If the value is 0, it'll indicate that this command can run on every platform this bot supported.
 
+# Javascript executable file
+This file contains javascript code required to run commands. It need to be named after the name written in `config.json` (`plugin_exec`).
+
+Example of content (plugin Ping): 
+```js
+var pingfunc = function (type, data) {
+	return {
+		handler: "core",
+		data: "Pong!"
+	}
+}
+
+module.exports = {
+	fping: pingfunc
+}
+```
+Ok, so if the function is a function that will be called by bots, then it will be called with 2 arguments `type` and `data`. 
+
+`type` is a string that let the function knows that an user from "`type`" called a command that linked to the function. It can be "Facebook", or "Discord".
+
+`data` is an object contains pretty much any data from users. It has a structure like this:
+```js
+{
+	args: ["Some", "arguments", "that", "users", "typed", "alongside", "commands"],
+	time: 123456789, //Unix time inform received time
+	msgdata: {}, //An object returned by facebook-chat-api or discord.js
+	api: {}, //Facebook only. This is an object facebook-chat-api return when log in.
+	prefix: "[Bot]", //Used only if response is handled by plugin itself.
+	admin: false, //Indicate if users requested the command is admin configured in config.
+	mentions: {
+		"FB-0": "@Someone", //Mentions from facebook-chat-api
+		"DC-0": {} //An MessageMention returned from discord.js
+	},
+	client: {} //Discord only. A Discord.Client object returned by discord.js
+}
+```
 
 
