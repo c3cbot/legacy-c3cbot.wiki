@@ -77,4 +77,6 @@ Ok, so if the function is a function that will be called by bots, then it will b
 }
 ```
 
+# Submit your new plugins
+Just upload it to somewhere like Google Drive or MEGA, then submit an issues with tags `new plugins`
 
