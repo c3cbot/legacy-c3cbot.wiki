@@ -1,3 +1,5 @@
+//For v0.3.0
+
 A plugin contains a `plugin.json` file, a javascript executable file, and other files that plugin uses. It's a ZIP file with extensions changed to `.z3p`.
 
 # plugin.json
@@ -47,7 +49,7 @@ Example of content (plugin Ping):
 ```js
 var pingfunc = function (type, data) {
 	return {
-		handler: "core",
+		handler: "internal",
 		data: "Pong!"
 	}
 }
@@ -66,14 +68,14 @@ Ok, so if the function is a function that will be called by bots, then it will b
 	args: ["Some", "arguments", "that", "users", "typed", "alongside", "commands"],
 	time: 123456789, //Unix time inform received time
 	msgdata: {}, //An object returned by facebook-chat-api or discord.js
-	api: {}, //Facebook only. This is an object facebook-chat-api return when log in.
+	facebookapi: {}, //This is an object fca-unofficial return when log in.
 	prefix: "[Bot]", //Used only if response is handled by plugin itself.
 	admin: false, //Indicate if users requested the command is admin configured in config.
 	mentions: {
 		"FB-0": "@Someone", //Mentions from facebook-chat-api
 		"DC-0": {} //An MessageMention returned from discord.js
 	},
-	client: {} //Discord only. A Discord.Client object returned by discord.js
+	discordapi: {} //A Discord.Client object returned by discord.js
 }
 ```
 
