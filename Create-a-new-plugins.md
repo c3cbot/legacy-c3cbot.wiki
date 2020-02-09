@@ -23,12 +23,13 @@ Example:
 	"version": "1",
 	"node_depends": {
 		"http": "*"
-	}
+	},
+	"complied_for": "0.3.0"
 }
 ```
-That `plugin.json` content above will define this plugin is named "Ping", version 1 and requires a node modules named `http`, and contains a command `/ping` with compatibly 0 (more on this later).
+That `plugin.json` content above will define this plugin is named "Ping", version 1, built for bot version 0.3.0, requires a node modules named `http`  and contains a command `/ping` with compatibly 0 (more on this later).
 
-`plugin_name`, `plugin_scope` and `plugin_exec` is required, but `author` and `version` is not. Also `command_map` and `node_depends` is required but content inside isn't.
+`plugin_name`, `plugin_scope`, `plugin_exec` and `complied_for` is required, but `author` and `version` is not. Also `command_map` and `node_depends` is required but doesn't need to contain any items.
 
 Also, there's some properties that is not required but some plugin might contains it like:
 - `file_map`: To map file inside plugin file for the code to use.
