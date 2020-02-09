@@ -33,7 +33,7 @@ That `plugin.json` content above will define this plugin is named "Ping", versio
 Also, there's some properties that is not required but some plugin might contains it like:
 - `file_map`: To map file inside plugin file for the code to use.
 - `dependents`: An array. If your plugin need to access other plugins, bot will read this property and check if plugin defined (by plugin names) in here is installed. If not, your plugin will not load until that plugin is installed.
-`file_map` is an object which structures is `name (directory with file names): value (custom names)`. After mapped, files can be accessed via `global.fileMap[(custom names)]` and stored as `fs.ReadableStream`
+- `file_map`: An object which structures is `name (directory with file names): value (custom names)`. After mapped, files can be accessed via `global.fileMap[(custom names)]` and stored as `Buffer`.
 
 Per command, there is:
 - `hargs`: Some help about arguments required on the command
